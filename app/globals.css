@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5e6d3;
+  --foreground: #3d2c1e;
+  --coffee-brown: #8b6f4e;
+  --coffee-dark: #5c4530;
+  --cream: #fff8f0;
+  --accent: #c9a66b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-merriweather);
+  --font-body: var(--font-open-sans);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-open-sans), 'Open Sans', sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-merriweather), 'Merriweather', serif;
+}
+
+/* Quiz Container */
+.quiz-container {
+  background: linear-gradient(180deg, #f5e6d3 0%, #efe0cf 100%);
+  min-height: 100vh;
+}
+
+/* Question Card */
+.question-card {
+  background: var(--cream);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(92, 69, 48, 0.1);
+}
+
+/* Answer Button */
+.answer-btn {
+  background: white;
+  border: 2px solid var(--coffee-brown);
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: left;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.answer-btn:hover {
+  background: var(--cream);
+  border-color: var(--coffee-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(92, 69, 48, 0.15);
+}
+
+.answer-btn:active {
+  transform: translateY(0);
+}
+
+/* Progress Bar */
+.progress-container {
+  background: rgba(139, 111, 78, 0.2);
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--coffee-brown);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Result Card */
+.result-card {
+  background: var(--cream);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(92, 69, 48, 0.15);
+  overflow: hidden;
+}
+
+.result-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Start Screen */
+.start-btn {
+  background: var(--coffee-brown);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.start-btn:hover {
+  background: var(--coffee-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(92, 69, 48, 0.25);
+}
+
+/* Restart Button */
+.restart-btn {
+  background: transparent;
+  border: 2px solid var(--coffee-brown);
+  color: var(--coffee-brown);
+  border-radius: 30px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restart-btn:hover {
+  background: var(--coffee-brown);
+  color: white;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Coffee cup icon animation */
+@keyframes steam {
+  0%, 100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-8px) scaleX(1.1);
+    opacity: 1;
+  }
+}
+
+.steam {
+  animation: steam 2s ease-in-out infinite;
 }
